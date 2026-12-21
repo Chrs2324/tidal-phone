@@ -130,12 +130,22 @@ All in `config.json` in the `tidal-phone` folder. Save the file and restart the 
 
 ### Antivirus warnings
 
-The mod is open source: everything in the release is built from the code in this repository. It isn't signed with a paid certificate, so Windows SmartScreen may warn about it. Unblocking the zip before extracting avoids most of that. Some antivirus programs are also suspicious of two normal parts of it:
+The mod's own programs (`tidal-phone-bridge.exe` and `tidal-phone.asi`) are open source and built from the code in this repository. The zip also includes VISE and phone-kit, unchanged from their official releases. None of these files is signed with a paid certificate, so Windows SmartScreen may warn about them. Unblocking the zip before extracting avoids most of that.
+
+When 0.1.0 was released, 4 of the 67 antivirus programs on VirusTotal flagged the zip. All four are automatic "this looks unusual" guesses (generic or AI-based detections), not matches for a known virus:
+
+| Antivirus | What it reacts to |
+|---|---|
+| ESET-NOD32, DeepInstinct | VISE's files (`xinput1_4.dll`, `vise_core.dll`), exactly as VISE ships them |
+| Tamiza | phone-kit's plugin (`phone-kit.asi`), exactly as phone-kit ships it |
+| SentinelOne | the zip as a whole (its AI scanner) |
+
+Two parts of the mod are unusual for normal reasons:
 
 - **`tidal-phone-bridge.exe` uses a keyboard hook while you type a search.** That's how your keys reach only the phone and not the game. It's switched on only while the Search page is typing, only while the game is in front, and the keys go straight to the phone. Nothing is recorded or sent anywhere.
-- **`xinput1_4.dll` is VISE's loader.** It's how VISE (and with it this mod) starts inside the game. It's the standard VISE file.
+- **`xinput1_4.dll` is VISE's loader.** It's how VISE (and with it this mod) starts inside the game, the way many game mod loaders do. Windows has a file with the same name. VISE's copy only goes in the game's folder and doesn't replace the Windows one.
 
-The release notes link to a VirusTotal scan of each zip.
+If your antivirus removes one of these files, the mod won't load. The release notes link to the VirusTotal scan of each zip, so you can check them yourself first.
 
 ---
 
