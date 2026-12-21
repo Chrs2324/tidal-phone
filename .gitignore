@@ -1,0 +1,22 @@
+# Build output (the release zips are made from dist/ and dist-vodka/)
+/dist/
+/dist-vodka/
+**/target/
+/src/plugin/out/
+
+# Third-party downloads and reference copies: VISE and phone-kit ship only inside the release
+# zips, with their licenses; the rest is not ours to publish
+/dl/
+/ext/
+/stage/
+/dev/
+
+# Local settings and anything from a real install (keys, sign-in, logs)
+/package.local.sh
+auth.bin
+*.log
+live/
+covers/
+
+# Release zips (uploaded to GitHub Releases, not committed)
+/release/

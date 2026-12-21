@@ -1,0 +1,11 @@
+{
+  "client_id": "",
+  "client_secret": "",
+  "redirect_port": 47823,
+  "keep_tidal_minimized": true,
+  "country": "",
+  "scopes": "user.read collection.read playlists.read search.read recommendations.read",
+  "pause_for": "pause radio missions",
+  "resume_after": true,
+  "pause_when_game_closes": true
+}

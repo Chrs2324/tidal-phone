@@ -1,0 +1,10 @@
+{
+  "label": "TIDAL",
+  "icon": "icon.png",
+  "files": {
+    "state": { "paths": ["{mods}/tidal-phone/live/state.json"], "access": "read" },
+    "resp": { "paths": ["{mods}/tidal-phone/live/resp.json"], "access": "read" },
+    "art": { "paths": ["{mods}/tidal-phone/live/art.txt"], "access": "read" },
+    "cmd": { "paths": ["{mods}/tidal-phone/live/cmd.jsonl"], "access": "append" }
+  }
+}

@@ -1,0 +1,50 @@
+[package]
+name = "tidal-phone-bridge"
+version = "0.1.0"
+edition = "2021"
+description = "TIDAL for the GTA VI phone: talks to the phone-kit app through files, plays through the TIDAL desktop app"
+license = "MIT"
+repository = "https://github.com/Chrs2324/tidal-phone"
+publish = false
+
+[[bin]]
+name = "tidal-phone-bridge"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2.12", default-features = false, features = ["tls"] }
+base64 = "0.22"
+sha2 = "0.10"
+getrandom = "0.2"
+windows = { version = "0.62", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Media",
+    "Media_Control",
+    "Storage_Streams",
+    "Win32_Foundation",
+    "Win32_Media_Audio",
+    "Win32_Security",
+    "Win32_Security_Cryptography",
+    "Win32_System_Com",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+windows-future = "0.3"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+
+[build-dependencies]
+embed-resource = "3"
